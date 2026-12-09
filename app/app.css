@@ -1,0 +1,206 @@
+:root{
+  --grund:#f6f4ef; --karte:#fff; --text:#24303b; --leise:#6b7680; --linie:#e2ddd3;
+  --akzent:#2f5d8a; --akzent2:#e8f0f8; --gruen:#2e7d4f; --gruen2:#e5f4ea; --gelb:#b7791f; --gelb2:#fdf3df;
+  --rot:#b3362f; --rot2:#fbe7e5; --lila:#6b4fa0; --lila2:#efeaf8;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--grund);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 12px;color:var(--text)}
+button:hover{border-color:var(--akzent);color:var(--akzent)}
+button.haupt{background:var(--akzent);color:#fff;border-color:var(--akzent);font-weight:600;padding:9px 18px}
+button.haupt:hover{filter:brightness(1.1);color:#fff}
+button.klein{padding:2px 8px;font-size:13px}
+button.gefahr:hover{border-color:var(--rot);color:var(--rot)}
+input[type=text],input[type=number],select{border:1px solid var(--linie);border-radius:6px;padding:5px 7px;background:#fff}
+input[type=number]{width:70px}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background:#fff;border-bottom:1px solid var(--linie);padding:8px 16px;box-shadow:0 1px 4px #0001}
+.marke{font-size:20px;font-weight:700;display:flex;align-items:center;gap:6px}
+.titel{border:1px solid transparent;font-size:19px;font-weight:700;width:260px;background:transparent;padding:3px 6px;border-radius:6px}
+.titel:hover,.titel:focus{border-color:var(--linie);background:#fff}
+.reiter{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.reiter button{border:none;background:transparent;border-radius:8px 8px 0 0;padding:9px 14px;font-weight:600;color:var(--leise);border-bottom:3px solid transparent}
+.reiter button.aktiv{color:var(--akzent);border-bottom-color:var(--akzent);background:var(--akzent2)}
+.werkzeuge{display:flex;gap:6px}
+
+.banner{background:var(--gelb2);border-bottom:1px solid #ecd9ad;padding:8px 16px;display:flex;gap:12px;align-items:center}
+main{padding:18px 20px 60px;max-width:1500px;margin:0 auto}
+.tab{display:none}.tab.aktiv{display:block}
+h2{margin:0 0 10px;font-size:19px}
+h3{margin:0 0 8px;font-size:16px}
+.leise{color:var(--leise)}
+.kasten{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.kasten h2 .nr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--akzent);color:#fff;font-size:14px;margin-right:6px}
+.zeile{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.abstand{flex:1}
+
+/* Import */
+.ablage{border:2px dashed #c9c2b4;border-radius:12px;padding:22px;text-align:center;background:#fbfaf7;cursor:pointer}
+.ablage.ueber{border-color:var(--akzent);background:var(--akzent2)}
+.runden{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-top:12px}
+.runde{border:1px solid var(--linie);border-radius:10px;padding:10px 12px;background:#fbfaf7}
+.runde input{width:100%;margin:2px 0}
+.zahlen{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+
+/* Einstellungen */
+.einst{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.einst>label,.einst .feld{display:flex;flex-direction:column;gap:3px;background:#fbfaf7;border:1px solid var(--linie);border-radius:10px;padding:10px}
+.einst b{font-size:14px}
+.einst label.haken{display:block;font-size:14px}
+.vorlage{padding:10px 18px}
+.knopfreihe{display:flex;gap:4px;flex-wrap:wrap}
+.knopfreihe button.aktiv{background:var(--akzent);color:#fff;border-color:var(--akzent);font-weight:600}
+.begriffe{display:flex;gap:8px 12px;flex-wrap:wrap;margin-top:8px}
+.begriffe label{display:flex;flex-direction:column;font-size:12px;color:var(--leise)}
+.begriffe input{width:140px}
+.appname{font-size:13px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.05em}
+.einst small{color:var(--leise)}
+
+/* Tabellen */
+table{border-collapse:collapse;width:100%}
+th,td{padding:5px 8px;border-bottom:1px solid var(--linie);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--leise);font-weight:600;background:#fbfaf7;position:sticky;top:0}
+tr:hover td{background:#fcfbf8}
+.buecher input[type=text]{width:100%}
+.buecher td.buch input{font-weight:600}
+.buecher select{max-width:210px}
+.status{font-size:13px;margin-top:3px}
+.nachfrage{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nachfrage b{display:inline-block;min-width:26px;text-align:right}
+
+.chip{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px;font-weight:600;background:#eee;white-space:nowrap}
+.chip.g{background:var(--gruen2);color:var(--gruen)}
+.chip.y{background:var(--gelb2);color:var(--gelb)}
+.chip.r{background:var(--rot2);color:var(--rot)}
+.chip.b{background:var(--akzent2);color:var(--akzent)}
+.chip.l{background:var(--lila2);color:var(--lila)}
+
+.rang{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;font-size:12px;font-weight:700;padding:0 5px}
+.rang.r1{background:var(--gruen2);color:var(--gruen)}
+.rang.r2{background:#eef6e0;color:#5c7a1f}
+.rang.r3{background:var(--gelb2);color:var(--gelb)}
+.rang.rw{background:#f3ead9;color:#8a6a35}
+.rang.r0{background:var(--lila2);color:var(--lila)}
+.rang.rn{background:var(--rot2);color:var(--rot)}
+.rang.rx{background:var(--rot);color:#fff}
+
+/* Ergebnis */
+.ergebnis{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.balken{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#eee;margin:6px 0}
+.balken span{display:block;height:100%}
+.legende{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.hinweise{margin:10px 0 0;padding-left:18px}
+.hinweise li{margin:3px 0}
+
+/* Karten Vorlesende */
+.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.karte{background:#fff;border:1px solid var(--linie);border-radius:12px;overflow:hidden}
+.karte header{padding:9px 12px;background:#fbfaf7;border-bottom:1px solid var(--linie)}
+.karte header .wer{font-weight:700}
+.rundeblock{padding:8px 12px;border-bottom:1px solid var(--linie);min-height:48px}
+.rundeblock:last-child{border-bottom:none}
+.rundeblock.ueber{background:var(--akzent2)}
+.rundeblock .kopfzeile{display:flex;justify-content:space-between;gap:6px;align-items:baseline;margin-bottom:4px}
+.rundeblock .buchname{font-weight:600}
+.rundeblock.frei{color:var(--leise);font-style:italic}
+ol.hoerer{margin:0;padding-left:22px;columns:2;column-gap:14px;font-size:14px}
+ol.hoerer li{break-inside:avoid;padding:1px 0}
+.kind{cursor:pointer;border-radius:5px;padding:0 3px}
+.kind:hover{background:var(--akzent2)}
+.kind[draggable=true]{cursor:grab}
+.kind .kl{color:var(--leise);font-size:12px}
+.pin{font-size:11px}
+
+.filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.klasse{background:#fff;border:1px solid var(--linie);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.klasse table td.zelle{min-width:200px}
+.klasse .raum{color:var(--leise);font-size:13px}
+
+.roh td{font-size:14px}
+.roh td.w{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roh td.w.zu{font-weight:700;color:var(--gruen)}
+.roh td.trenn,.roh th.trenn{border-left:2px solid var(--linie)}
+
+/* Dialog */
+dialog{border:none;border-radius:14px;padding:0;box-shadow:0 10px 40px #0004;max-width:min(640px,94vw)}
+dialog::backdrop{background:#0004}
+#dlgInhalt{padding:18px 20px}
+#dlgInhalt h3{margin-top:0}
+.wahl{display:flex;flex-direction:column;gap:4px;max-height:60vh;overflow:auto}
+.wahl button{text-align:left;display:flex;gap:8px;align-items:center}
+.wahl button.jetzt{border-color:var(--akzent);background:var(--akzent2)}
+.wahl button:disabled{opacity:.45;cursor:not-allowed}
+dialog.breit{max-width:min(1250px,97vw)}
+.zmodus{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 8px}
+.zrunden{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}
+.zrunden label{display:flex;flex-direction:column;font-size:13px;color:var(--leise)}
+.zvorschau{overflow:auto;max-height:52vh;border:1px solid var(--linie);border-radius:8px;margin-top:6px}
+.zvorschau table{width:auto;min-width:100%}
+.zvorschau th,.zvorschau td{font-size:13px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.zvorschau thead tr:first-child th{background:#fff;top:0;z-index:2}
+.zvorschau thead tr.zkopf th{top:38px;color:var(--text);background:#f1ede4}
+.zvorschau select{max-width:200px;font-size:13px}
+.zvorschau select.zgesetzt{border-color:var(--akzent);background:var(--akzent2);font-weight:600}
+.zvorschau td.zign{color:#aaa}
+.formular{display:grid;grid-template-columns:1fr 1fr 90px;gap:8px}
+.formular label{display:flex;flex-direction:column;font-size:13px;color:var(--leise)}
+.dlgknoepfe{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#24303b;color:#fff;padding:9px 18px;border-radius:10px;z-index:99;box-shadow:0 4px 14px #0003}
+.leer{padding:30px;text-align:center;color:var(--leise)}
+
+/* Druck */
+#druck{display:none}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff}
+  body>*:not(#druck){display:none!important}
+  #druck{display:block;font-size:12pt;color:#000}
+  .seite{page-break-after:always;break-after:page}
+  .seite:last-child{page-break-after:auto;break-after:auto}
+  .seite h1{font-size:20pt;margin:0 0 2mm}
+  .seite h2{font-size:14pt;margin:6mm 0 2mm}
+  .seite .unter{font-size:11pt;color:#333;margin-bottom:4mm}
+  .seite table{width:100%;border-collapse:collapse}
+  .seite th,.seite td{border:1px solid #888;padding:2mm 2.5mm;text-align:left;vertical-align:top;position:static;background:none;color:#000}
+  .seite th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .seite td.box{width:14mm;text-align:center}
+  .seite.aushang{font-size:13pt}
+  .seite.aushang h1{font-size:26pt}
+  .seite .klein{font-size:10pt;color:#333}
+}
+
+/* Läuft über (Angebot über mehrere Runden) */
+.lrunden { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 4px; font-size: 12px; }
+.lrunden label { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+/* Freunde / Partner im Kind-Dialog */
+.formular.freunde { grid-template-columns: 1fr 1fr; }
+.formular.freunde > div { display: flex; flex-direction: column; gap: 4px; }
+.fliste { display: flex; flex-wrap: wrap; gap: 4px; min-height: 22px; }
+.fweg { border: 0; background: none; padding: 0 2px; cursor: pointer; font-size: 11px; line-height: 1; }
+
+/* Start: große Ablage, Ablegen überall, leere Abschnitte */
+.ablage.gross { padding: 22px 16px; text-align: center; }
+#tab-start.ziehen { outline: 3px dashed var(--akzent, #2e6da4); outline-offset: -6px; border-radius: 12px; }
+.leerhinweis { padding: 14px 16px; border: 1px dashed #c9c9c9; border-radius: 10px; color: #666; background: rgba(0,0,0,.02); }
+.leerhinweis.klein { padding: 4px 10px; font-size: 13px; }
+button[disabled] { opacity: .5; cursor: not-allowed; }
+/* Spalten-Fenster: Art der Datei, Leitung im Titel */
+.zmodus.zart { margin-bottom: 6px; }
+.zteilen { margin: 8px 0; padding: 8px 10px; background: rgba(46,125,79,.07); border-radius: 8px; }
+/* Angebote: Plätze mit ∞, Treffpunkt/Hinweis */
+td.plaetze { white-space: nowrap; }
+td.plaetze .inf { padding: 2px 6px; margin-left: 2px; }
+td.plaetze .inf.aktiv { background: var(--akzent, #2e6da4); color: #fff; }
+.hinweisfeld { display: block; margin-top: 3px; font-size: 12px; width: 100%; }
+/* Ort / Treffpunkt je Runde */
+.ortlink { margin-top: 2px; padding: 0 4px; font-size: 12px; background: none; border: none; color: #888; opacity: .75; }
+.ortlink:hover { opacity: 1; color: inherit; text-decoration: underline; }
+.ortr { display: grid; grid-template-columns: 18px 1fr; gap: 3px 2px; align-items: center; margin-top: 4px; font-size: 12px; }
+.ortr input { font-size: 12px; width: 100%; box-sizing: border-box; }
+.ortr input + input { grid-column: 2; }
+.karte .ortr { display: inline-block; margin-top: 2px; color: var(--akzent, #2e6da4); }
+@media print { .ortlink { display: none; } }

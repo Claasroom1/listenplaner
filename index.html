@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wahlplaner</title>
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="marke"><span id="symbol">📚</span> <span class="appname">Wahlplaner</span> <input id="titel" class="titel" value="Leseabend" aria-label="Titel der Veranstaltung"></div>
+  <nav class="reiter" role="tablist">
+    <button data-tab="start" class="aktiv">⚙️ Start &amp; Einstellungen</button>
+    <button data-tab="roh">1 · Rohdaten</button>
+    <button data-tab="leser">2 · Nach Vorlesenden</button>
+    <button data-tab="klassen">3 · Nach Klassen (Aushang)</button>
+  </nav>
+  <div class="werkzeuge">
+    <button id="btnSpeichern" title="Ganzes Projekt als Datei sichern (z. B. für spätere Änderungen)">💾 Projekt sichern</button>
+    <button id="btnOeffnen" title="Gesichertes Projekt öffnen">📂 Projekt öffnen</button>
+    <input type="file" id="dateiProjekt" accept=".json" hidden>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <section id="tab-start" class="tab aktiv"></section>
+  <section id="tab-roh" class="tab"></section>
+  <section id="tab-leser" class="tab"></section>
+  <section id="tab-klassen" class="tab"></section>
+</main>
+
+<div id="druck"></div>
+<dialog id="dlg"><form method="dialog" id="dlgInhalt"></form></dialog>
+<div id="toast" class="toast" hidden></div>
+
+<script src="app/verteilung.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>
