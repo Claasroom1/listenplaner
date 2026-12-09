@@ -207,3 +207,5 @@ td.plaetze .inf.aktiv { background: var(--akzent, #2e6da4); color: #fff; }
 .losnr summary{cursor:pointer;font-size:12px;color:var(--leise)}
 .losnr[open] summary{margin-bottom:4px}
 .losnr input{margin-top:4px}
+.buecher.beispiel{opacity:.75;margin:4px 0}
+.buecher.beispiel td,.buecher.beispiel th{padding:4px 10px}

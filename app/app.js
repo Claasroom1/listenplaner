@@ -570,7 +570,7 @@
         h += '<p class="leise" style="margin-top:0">' + (st.quelle === 'gemerkt' ? '✓ Zuordnung wie beim letzten Mal (gleiche Spaltenköpfe) – bitte kurz prüfen.' : 'Die App hat die Spalten vorgeschlagen – bitte prüfen und bei Bedarf ändern.') +
           ' ' + daten.length + ' Datenzeilen. Kopfzeile ist Zeile <input type="number" id="zKopf" min="1" max="' + zeilen.length + '" value="' + (st.kopf + 1) + '" style="width:60px">.</p>';
         h += '<div class="zmodus zart"><b>Diese Datei enthält:</b><label><input type="radio" name="zArt" value="wahl"' + (art === 'wahl' ? ' checked' : '') + '> Wahlen der SuS</label>' +
-          '<label><input type="radio" name="zArt" value="leitung"' + (art === 'leitung' ? ' checked' : '') + '> Liste der ' + esc(B.angebote) + '/' + esc(B.leitungenDat) + '</label></div>';
+          '<label><input type="radio" name="zArt" value="leitung"' + (art === 'leitung' ? ' checked' : '') + '> Liste mit ' + esc(B.angebote) + 'n/' + esc(B.leitungenDat) + '</label></div>';
         if (art === 'wahl') {
           h += '<div class="zmodus"><label><input type="radio" name="zModus" value="eine"' + (st.modus === 'eine' ? ' checked' : '') + '> Diese Datei enthält <b>1 ' + esc(B.runde) + '</b></label>' +
             '<label><input type="radio" name="zModus" value="mehrere"' + (st.modus === 'mehrere' ? ' checked' : '') + '> Diese Datei enthält <b>mehrere ' + esc(B.runden) + '</b></label>' +
@@ -1160,7 +1160,7 @@
     const letzt = !hatDaten && letztesProjekt();
     if (letzt) h += '<div class="kasten" style="background:var(--akzent2)"><div class="zeile"><span>Zuletzt bearbeitet: <b>' + esc(letzt.titel) + '</b> (' + letzt.schueler.length + ' SuS' + (letzt.plan ? ', Gruppen gebildet' : '') + ')</span><span class="abstand"></span><button class="haupt" data-act="fortsetzen">▶ Fortsetzen</button><button class="gefahr" data-act="verwerfen">Verwerfen</button></div></div>';
     h += '<div class="kasten"><h2><span class="nr">1</span>Dateien laden</h2>';
-    h += '<div class="ablage gross" id="ablage"><div style="font-size:30px;line-height:1">📂</div><b style="font-size:17px">Dateien hierher ziehen</b> <span>(Wahlen der SuS und/oder Liste der ' + esc(B.leitungenDat) + ') – CSV, Excel oder Word</span>' +
+    h += '<div class="ablage gross" id="ablage"><div style="font-size:30px;line-height:1">📂</div><b style="font-size:17px">Dateien hierher ziehen</b> <span>(Wahlen der SuS und/oder eine Liste mit ' + esc(B.leitungenDat) + ') – CSV, Excel oder Word</span>' +
       '<br><button type="button" class="haupt" data-act="dateiWaehlen" style="margin:8px 0">Dateien auswählen …</button>' +
       '<br><span class="leise">Mehrere Dateien auf einmal, in beliebiger Reihenfolge – z. B. der Export aus IServ „Kurswahlen“ (eine Datei je ' + esc(B.runde) + ' oder eine für alle) und eine Word-Tabelle mit ' + esc(B.leitungenDat) + ', ' + esc(B.angebote) + ' und Räumen. Die App erkennt, was in welcher Datei steht; in einem Fenster prüfen Sie kurz die Spalten.</span>' +
       '<input type="file" id="dateiCsv" accept=".csv,.txt,.xlsx,.xls,.docx" multiple hidden></div>';
@@ -1182,13 +1182,13 @@
     // 2 Einstellungen
     const e = S.einst, rg = Verteilung.regeln(e), N = nW();
     h += '<div class="kasten"><h2><span class="nr">2</span>Einstellungen</h2><div class="einst">';
-    h += '<label><b>Höchstzahl je Gruppe</b><input type="number" min="1" max="999" data-einst="max" value="' + e.max + '"><small>Gilt für alle, wenn beim ' + esc(B.angebot) + ' nichts steht. ' + (LA() ? 'So viele Kinder hören höchstens bei einer Lesekraft zu.' : 'So viele SuS kommen höchstens in eine Gruppe.') + ' Eigene Zahl oder ∞ (unbegrenzt) je ' + esc(B.angebot) + ' in Schritt 3, z. B. 16 im Technikraum.</small></label>';
+    h += '<label><b>Höchstzahl je Gruppe</b><input type="number" min="1" max="999" data-einst="max" value="' + e.max + '"><small>Gilt für alle, wenn beim ' + esc(B.angebot) + ' nichts steht. ' + (LA() ? 'So viele Kinder hören höchstens bei einer Lesekraft zu.' : 'So viele SuS kommen höchstens in eine Gruppe.') + ' Eigene Zahl oder ∞ (unbegrenzt) je ' + esc(B.angebot) + ' in Schritt 3, z. B. 16 im Technikraum.</small><button type="button" data-act="zuPlaetzen" style="align-self:flex-start;margin-top:4px">↓ Plätze je ' + esc(B.angebot) + ' festlegen</button></label>';
     h += '<label><b>Mindestzahl je Gruppe</b><input type="number" min="1" max="999" data-einst="min" value="' + e.min + '"><small>' +
-      (LA() ? 'Weniger Kinder → das Buch fällt aus. Die Lesekraft liest dann eine Kopie eines beliebten Buches.' : 'Weniger SuS → ' + ar('der') + ' ' + esc(B.angebot) + ' fällt aus. Die Leitung übernimmt dann bei Bedarf eine ' + esc(B.kopie) + ' (zusätzliche Gruppe) mit großer Nachfrage.') +
+      (LA() ? 'Weniger Kinder → das Buch fällt aus. Die Lesekraft liest dann eine Kopie eines beliebten Buches.' : 'Weniger SuS → ' + ar('der') + ' ' + esc(B.angebot) + ' fällt aus. Die Leitung übernimmt dann bei Bedarf eine zusätzliche Gruppe („' + esc(B.kopie) + '“) eines gefragten Angebots.') +
       (rg.aufloesen ? '' : ' <b>Zurzeit aus</b> (Regel „Zu kleine Gruppen auflösen“).') + '</small></label>';
     // Würfel: nur der Knopf ist sichtbar; die Losnummer steht klein dabei und lässt sich bei Bedarf eingeben (um eine frühere Einteilung genau wiederherzustellen)
-    h += '<div class="feld"><b>Zufall bei Gleichstand</b><span class="zeile"><button type="button" data-act="wuerfeln" title="Neue Losnummer ziehen und neu verteilen">🎲 neu würfeln</button></span>' +
-      '<small>Passen mehrere gleich gut, entscheidet das Los. Losnummer: <b>' + e.seed + '</b></small>' +
+    h += '<div class="feld"><b>Zufall bei Gleichstand</b>' +
+      '<small>Passen mehrere gleich gut, entscheidet das Los. Gefällt eine Einteilung nicht: unten in Schritt 4 „🎲 Neu bilden“. Aktuelle Losnummer: <b>' + e.seed + '</b></small>' +
       '<details class="losnr"><summary>Frühere Einteilung wiederherstellen …</summary><small>Mit derselben Losnummer und denselben Daten kommt genau dieselbe Einteilung heraus.</small><input type="number" data-einst="seed" value="' + e.seed + '" style="width:110px" aria-label="Losnummer"></details></div>';
     h += '<div class="feld"><b>Punkte je Wunsch</b><span class="zeile" style="gap:6px"><input type="text" data-einst="punkte" value="' + esc(e.punkte.slice(0, N).join(', ')) + '" style="width:140px" title="1. Wunsch, 2. Wunsch, … – durch Komma getrennt"> keiner erfüllt: <input type="number" min="0" data-einst="notloesung" value="' + e.notloesung + '" style="width:60px"></span>' +
       '<small>' + e.punkte.slice(0, N).map((p, i) => (i + 1) + '. Wunsch ' + p).join(' · ') + ' · keiner ' + e.notloesung + '. Weniger Punkte = besser. Die Punkte ' + (LA() ? 'eines Kindes' : 'je Person') + ' über alle ' + esc(B.runden) + ' werden quadriert: ' + (LA() ? 'Wer in einer Runde Pech hat, wird in der anderen bevorzugt.' : 'Wer einmal Pech hat, wird beim nächsten Mal bevorzugt.') + '</small></div>';
@@ -1212,7 +1212,7 @@
 
     // 3 Angebote & Leitungen
     const nf = {}; S.runden.forEach(r => { nf[r.id] = nachfrage(r.id); });
-    h += '<div class="kasten"><div class="zeile"><h2 style="margin:0"><span class="nr">3</span>' + esc(B.angebote) + ' &amp; ' + esc(B.leitungen) + '</h2><span class="abstand"></span>' +
+    h += '<div class="kasten" id="schritt3"><div class="zeile"><h2 style="margin:0"><span class="nr">3</span>' + esc(B.angebote) + ' &amp; ' + esc(B.leitungen) + '</h2><span class="abstand"></span>' +
       '<button class="haupt" data-act="leserLaden" title="Word-Datei (Tabelle), Excel-Datei oder CSV mit den Spalten ' + esc(B.leitungen) + ' / ' + esc(B.angebot) + ' / Raum (optional Plätze, Zielgruppe)">📄 ' + esc(B.leitungen) + ' aus Datei laden</button>' +
       '<button data-act="leserCsv" title="' + esc(B.leitungen) + ', ' + esc(B.angebote) + ', Räume, Plätze und Zielgruppen als eigene Datei sichern (für nächstes Mal)">⬇ als CSV sichern</button><input type="file" id="dateiLeser" accept=".docx,.csv,.txt,.xlsx,.xls" hidden></div>';
     h += '<p class="leise">' + (LA()
@@ -1221,7 +1221,14 @@
       ' <b>Plätze</b>, <b>Mind.</b> und <b>Zielgruppe</b> gelten nur für diese Zeile (leer = Einstellung oben / alle). Zielgruppe: z. B. „5, 6“ = Jahrgänge, „7a, 7b“ = Klassen, „8-10“. Zahlen unter „Wünsche“: Anzahl 1./2./3. … Wahl.</p>';
     const mehrR = S.runden.length > 1;
     if (!S.leser.length) {
-      h += '<div class="leerhinweis">Noch keine ' + esc(B.angebote) + ' – sie erscheinen automatisch aus der Wahldatei. Oder laden Sie oben (Schritt 1) eine Liste der ' + esc(B.leitungenDat) + ' mit ' + esc(B.angebote) + 'n und Räumen – Word, Excel oder CSV.</div></div>';
+      // Leerer Zustand: zeigen, was hier später einstellbar ist (v. a. Plätze je Angebot), und Anlegen von Hand erlauben
+      const bsp = LA() ? [['Buch A', 'Frau Muster', '12'], ['Buch B', 'Herr Beispiel', '∞'], ['Buch C', '', '']] : [['Technik', 'Herr Muster', '16'], ['Theater', 'Frau Beispiel', '∞'], ['Kochen', '', '']];
+      h += '<div class="leerhinweis">Noch keine ' + esc(B.angebote) + ' – sie erscheinen automatisch aus der Wahldatei. Oder laden Sie oben (Schritt 1) eine Liste mit ' + esc(B.leitungenDat) + ', ' + esc(B.angebote) + 'n und Räumen – Word, Excel oder CSV. Sie können ' + esc(B.angebote) + ' auch schon hier von Hand anlegen.' +
+        '<p style="margin:10px 0 4px"><b>So sieht es danach aus</b> – je ' + esc(B.angebot) + ' eigene Plätze, Mindestzahl, Zielgruppe und ' + (LA() ? 'Raum' : 'Ort') + ':</p>' +
+        '<table class="buecher beispiel"><thead><tr><th>' + esc(B.angebot) + '</th><th>' + esc(B.leitung) + '</th><th>Plätze</th><th></th></tr></thead><tbody>' +
+        bsp.map(x => '<tr><td>' + x[0] + '</td><td>' + (x[1] || '<span class="leise">–</span>') + '</td><td><b>' + (x[2] || '<span class="leise">' + e.max + '</span>') + '</b></td><td class="leise">' +
+          (x[2] === '∞' ? 'unbegrenzt' : x[2] ? 'eigene Höchstzahl' : 'leer = Einstellung oben (' + e.max + ')') + '</td></tr>').join('') +
+        '</tbody></table><p style="margin:10px 0 0"><button type="button" data-act="angebotNeu">+ ' + esc(B.angebot) + ' von Hand anlegen</button></p></div></div>';
     } else {
     if (mehrR) h += '<p class="leise" style="margin-top:-4px"><b>Läuft über:</b> „einzeln je ' + esc(B.runde) + '“ = wie bisher. „durchgehend“ = ' + ar('der') + ' ' + esc(B.angebot) + ' geht über mehrere ' + esc(B.runden) + ': dieselben SuS in allen diesen ' + esc(B.runden) + ' (Wunsch zählt je ' + esc(B.runde) + '), die Leitung ist dort ganz belegt. Nur ein Haken = nur in dieser ' + esc(B.runde) + ' angeboten.</p>';
     h += '<div style="overflow-x:auto"><table class="buecher"><thead><tr><th>Nr</th><th style="min-width:200px">' + esc(B.angebot) + '</th><th style="min-width:150px">' + esc(B.leitung) + '</th><th style="min-width:' + (LA() ? 90 : 170) + 'px">' + raumKopf() + '</th><th style="width:80px" title="leer = wie oben (' + e.max + ') · Zahl = eigene Höchstzahl · ∞ = unbegrenzt">Plätze</th><th style="width:64px" title="Mindestzahl für diese Gruppe (leer = ' + e.min + ')">Mind.</th><th style="width:100px">Zielgruppe</th>' + (mehrR ? '<th style="min-width:130px">Läuft über</th>' : '');
@@ -1266,12 +1273,12 @@
       });
       h += '<td>' + (L.buch ? '' : '<button class="klein gefahr" data-act="leserWeg" data-id="' + L.id + '" title="' + esc(lk()) + ' entfernen">✕</button>') + '</td></tr>';
     });
-    h += '</tbody></table></div><p><button type="button" data-act="leserNeu">+ ' + (LA() ? 'weitere Lesekraft (ohne eigenes Buch)' : 'weitere ' + esc(B.leitung) + ' (ohne ' + ar('eigenes') + ' ' + esc(B.angebot) + ')') + '</button></p></div>';
+    h += '</tbody></table></div><p><button type="button" data-act="angebotNeu">+ ' + esc(B.angebot) + ' von Hand anlegen</button> <button type="button" data-act="leserNeu">+ ' + (LA() ? 'weitere Lesekraft (ohne eigenes Buch)' : 'weitere ' + esc(B.leitung) + ' (ohne ' + ar('eigenes') + ' ' + esc(B.angebot) + ')') + '</button></p></div>';
     }
 
     // 4 Verteilen
     const grund = !hatDaten ? 'Zuerst in Schritt 1 die Wahlen der SuS laden.' : (!S.leser.some(L => L.buch) ? 'Es gibt noch keine ' + B.angebote + '.' : '');
-    h += '<div class="kasten"><h2><span class="nr">4</span>Gruppen bilden</h2><div class="zeile"><button class="haupt" id="btnVerteilen" data-act="verteilen"' + (grund ? ' disabled title="' + esc(grund) + '"' : '') + '>🎲 Gruppen bilden</button>' + (grund ? '<span class="leerhinweis klein">' + esc(grund) + '</span>' : '') +
+    h += '<div class="kasten"><h2><span class="nr">4</span>Gruppen bilden</h2><div class="zeile"><button class="haupt" id="btnVerteilen" data-act="verteilen"' + (S.plan && !grund ? ' title="Nach Änderungen neu berechnen – mit derselben Losnummer"' : '') + (grund ? ' disabled title="' + esc(grund) + '"' : '') + '>' + (S.plan ? '↻ Gruppen aktualisieren' : '🎲 Gruppen bilden') + '</button>' + (S.plan && !grund ? ' <button type="button" data-act="wuerfeln" title="Neu auslosen: Wo mehrere gleich gut passen, entscheidet das Los neu. Regeln und Wünsche gelten weiter.">🎲 Neu bilden (neu auslosen)</button>' : '') + (grund ? '<span class="leerhinweis klein">' + esc(grund) + '</span>' : '') +
       '<span class="leise">Beachtet Höchst- und Mindestzahl, Zielgruppen, Vorgaben und 📌 feste Zuordnungen.' + (rg.keinDoppelt ? (LA() ? ' Kein Kind hört ein Buch zweimal.' : ' Niemand bekommt ' + ar('dasselbe') + ' ' + esc(B.angebot) + ' zweimal.') : '') + '</span></div>';
     if (S.plan) h += ergebnisHtml();
     h += '</div>';
@@ -1874,6 +1881,16 @@
     else if (a === 'begriffeZeigen') { e.preventDefault(); begriffeOffen = !begriffeOffen; renderStart(); }
     else if (a === 'unbegrenzt') { const L = leser(b.dataset.id); if (L.max === 'unbegrenzt') delete L.max; else L.max = 'unbegrenzt'; geaendert(true); alles(); }
     else if (a === 'tab') zeigeTab(b.dataset.tab);
+    else if (a === 'zuPlaetzen') { const k = $('#schritt3'); if (k) { k.scrollIntoView({ behavior: 'smooth', block: 'start' }); const i = k.querySelector('[data-feld="max"]'); if (i) setTimeout(() => i.focus(), 400); } }
+    else if (a === 'angebotNeu') {
+      const t = (prompt('Neu anlegen – Name (' + BG().angebot + '):') || '').trim();
+      if (!t) return;
+      const b = buchAus(t);
+      if (S.buecher[b.id]) { toast('„' + t + '“ gibt es schon.'); return; }
+      S.buecher[b.id] = Object.assign(b, { ausListe: true }); S.buchReihe.push(b.id);
+      S.leser.push({ id: 'L' + b.id, name: '', raum: '', buch: b.id, modus: {} });
+      geaendert(true); alles(); const k = $('#schritt3'); if (k) k.scrollIntoView({ block: 'start' });
+    }
     else if (a === 'leserNeu') { S.leser.push({ id: 'X' + Date.now().toString(36), name: '', raum: '', buch: null, modus: {} }); geaendert(true); alles(); }
     else if (a === 'leserWeg') { S.leser = S.leser.filter(L => L.id !== b.dataset.id); geaendert(true); alles(); }
     else if (a === 'nachmeldung') kindDialog(null);
