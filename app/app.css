@@ -204,3 +204,6 @@ td.plaetze .inf.aktiv { background: var(--akzent, #2e6da4); color: #fff; }
 .ortr input + input { grid-column: 2; }
 .karte .ortr { display: inline-block; margin-top: 2px; color: var(--akzent, #2e6da4); }
 @media print { .ortlink { display: none; } }
+.losnr summary{cursor:pointer;font-size:12px;color:var(--leise)}
+.losnr[open] summary{margin-bottom:4px}
+.losnr input{margin-top:4px}
